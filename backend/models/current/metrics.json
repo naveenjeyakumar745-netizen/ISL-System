@@ -1,0 +1,86 @@
+{
+  "labels": [
+    "GOOD",
+    "HELLO",
+    "HELP",
+    "I LOVE YOU",
+    "NO",
+    "PLEASE",
+    "THANK YOU",
+    "YES"
+  ],
+  "window": 1,
+  "feature_dim": 63,
+  "n_train": 4800,
+  "n_test": 1600,
+  "accuracy": 0.9925,
+  "accuracy_percent": 99.25,
+  "onnx_accuracy_percent": 99.75,
+  "per_class": {
+    "GOOD": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 200.0
+    },
+    "HELLO": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 200.0
+    },
+    "HELP": {
+      "precision": 0.9797,
+      "recall": 0.965,
+      "f1": 0.9723,
+      "support": 200.0
+    },
+    "I LOVE YOU": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 200.0
+    },
+    "NO": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 200.0
+    },
+    "PLEASE": {
+      "precision": 0.995,
+      "recall": 1.0,
+      "f1": 0.9975,
+      "support": 200.0
+    },
+    "THANK YOU": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 200.0
+    },
+    "YES": {
+      "precision": 0.9653,
+      "recall": 0.975,
+      "f1": 0.9701,
+      "support": 200.0
+    }
+  },
+  "confused_pairs": [
+    {
+      "true": "HELP",
+      "predicted": "YES",
+      "errors": 7
+    },
+    {
+      "true": "YES",
+      "predicted": "HELP",
+      "errors": 4
+    },
+    {
+      "true": "YES",
+      "predicted": "PLEASE",
+      "errors": 1
+    }
+  ]
+}

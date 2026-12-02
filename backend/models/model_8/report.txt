@@ -1,0 +1,17 @@
+8-SIGN ISL RECOGNITION TEST REPORT
+accuracy=0.9925  n_test=1600
+
+              precision    recall  f1-score   support
+
+        GOOD       1.00      1.00      1.00       200
+       HELLO       1.00      1.00      1.00       200
+        HELP       0.98      0.96      0.97       200
+  I LOVE YOU       1.00      1.00      1.00       200
+          NO       1.00      1.00      1.00       200
+      PLEASE       1.00      1.00      1.00       200
+   THANK YOU       1.00      1.00      1.00       200
+         YES       0.97      0.97      0.97       200
+
+    accuracy                           0.99      1600
+   macro avg       0.99      0.99      0.99      1600
+weighted avg       0.99      0.99      0.99      1600

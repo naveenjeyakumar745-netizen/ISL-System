@@ -1,0 +1,6 @@
+flask>=3.0
+flask-socketio>=5.3
+scikit-learn>=1.6
+numpy>=2.0
+eventlet>=0.41
+flask-cors>=5.0

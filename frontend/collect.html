@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ISL Data Collection</title>
+    <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css?v=2.2" />
+  <script src="/vendor/socket.io.min.js"></script>
+  <style>
+    #collect-main {
+      max-width: 1400px; margin: 0 auto; padding: 20px;
+      display: grid; grid-template-columns: minmax(320px, 1.2fr) minmax(320px, 1fr);
+      gap: 20px;
+    }
+    @media (max-width: 900px) { #collect-main { grid-template-columns: 1fr; } }
+    .countdown {
+      position: absolute; inset: 0; display: flex; align-items: center;
+      justify-content: center; font-size: 120px; font-weight: 800;
+      color: #fff; background: rgba(0,0,0,.55); z-index: 5; display: none;
+    }
+    .countdown.show { display: flex; }
+    .quality-row { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 12px; }
+    .quality-chip {
+      background: var(--bg-input); border: 1px solid var(--border);
+      border-radius: 999px; padding: 6px 14px; font-size: 12px;
+      font-family: var(--font-mono); color: var(--text-muted);
+    }
+    .quality-chip b { color: var(--text-primary); }
+    .quality-chip.good b { color: var(--accent-secondary); }
+    .quality-chip.bad b { color: var(--accent-danger); }
+    .sign-picker { max-height: 300px; overflow-y: auto; display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px;
+      margin-top: 10px; }
+    .sign-opt {
+      border: 1px solid var(--border); background: var(--bg-input);
+      color: var(--text-primary); border-radius: 8px; padding: 8px;
+      font-size: 12px; cursor: pointer; text-align: left;
+    }
+    .sign-opt small { display: block; color: var(--text-muted); font-size: 10px; }
+    .sign-opt.selected { border-color: var(--accent-primary);
+      background: rgba(108,99,255,.15); }
+    .form-row { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+    .form-row label { font-size: 12px; color: var(--text-muted); flex: 1;
+      min-width: 140px; display: flex; flex-direction: column; gap: 4px; }
+    .form-row input, .form-row select {
+      background: var(--bg-input); border: 1px solid var(--border);
+      color: var(--text-primary); border-radius: 8px; padding: 8px 10px;
+      font-size: 13px;
+    }
+    .tips {
+      background: var(--bg-input); border-left: 3px solid var(--accent-warn);
+      border-radius: 8px; padding: 10px 14px; font-size: 12.5px;
+      color: var(--text-muted); margin-top: 14px; line-height: 1.6;
+    }
+    #progress-table { width: 100%; border-collapse: collapse; font-size: 12.5px;
+      margin-top: 10px; }
+    #progress-table th, #progress-table td {
+      padding: 7px 10px; text-align: left; border-bottom: 1px solid var(--border); }
+    #progress-table th { color: var(--text-muted); font-weight: 600;
+      text-transform: uppercase; font-size: 11px; letter-spacing: .05em; }
+    #progress-table td b { font-family: var(--font-mono); }
+    .bar { height: 6px; background: var(--bg-input); border-radius: 4px;
+      overflow: hidden; min-width: 90px; }
+    .bar > i { display: block; height: 100%; background: var(--accent-secondary); }
+    .bar.warn > i { background: var(--accent-warn); }
+    .result-ok { color: var(--accent-secondary); }
+    .result-bad { color: var(--accent-danger); }
+    .btn-row { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+
+<header id="main-header">
+  <div class="header-inner">
+    <div class="header-brand">
+      <div class="brand-icon">
+        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="24" cy="24" r="24" fill="#6C63FF"/>
+          <path d="M16 30 Q14 20 20 14 Q22 10 24 14 L24 26" stroke="white" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+          <path d="M24 14 Q26 10 28 14 L28 26" stroke="white" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+          <path d="M28 16 Q30 12 32 16 L32 26" stroke="white" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+          <path d="M14 30 Q16 36 24 36 Q32 36 35 30" stroke="white" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <h1>ISL Data Collection</h1>
+        <p>Landmarks only · no video stored · <a href="/" style="color:var(--accent-secondary);text-decoration:none;">← Back to recognizer</a></p>
+      </div>
+    </div>
+    <div class="status-bar">
+      <div class="status-pill" id="status-camera"><span class="status-dot"></span>
+        <span class="status-label">Camera</span>
+        <span class="status-value" id="val-camera">Starting…</span></div>
+      <div class="status-pill" id="status-backend"><span class="status-dot"></span>
+        <span class="status-label">Backend</span>
+        <span class="status-value" id="val-backend">…</span></div>
+      <div class="status-pill" id="status-progress"><span class="status-dot"></span>
+        <span class="status-label">Dataset</span>
+        <span class="status-value" id="val-progress">…</span></div>
+    </div>
+  </div>
+</header>
+
+<main id="collect-main">
+
+  <!-- Camera + live quality -->
+  <section class="panel camera-panel">
+    <div class="panel-header">
+      <span class="panel-icon">🎥</span>
+      <h2>Live Preview &amp; Quality</h2>
+      <span class="panel-badge live-badge" id="rec-badge" style="display:none;">● REC</span>
+    </div>
+    <div class="camera-container">
+      <video id="input-video" playsinline autoplay muted></video>
+      <canvas id="output-canvas"></canvas>
+      <div class="countdown" id="countdown">3</div>
+    </div>
+
+    <div class="quality-row">
+      <span class="quality-chip" id="q-hands">hands/frame: <b>—</b></span>
+      <span class="quality-chip" id="q-vis">required visible: <b>—</b></span>
+      <span class="quality-chip" id="q-frames">frames: <b>0</b></span>
+      <span class="quality-chip" id="q-fps">fps: <b>—</b></span>
+    </div>
+    <p class="hold-hint" id="collect-msg">Select a sign and a signer ID, then press Record.</p>
+  </section>
+
+  <!-- Form -->
+  <section class="panel">
+    <div class="panel-header">
+      <span class="panel-icon">🎬</span>
+      <h2>Record a Clip</h2>
+    </div>
+
+    <div class="form-row">
+      <label>Signer ID
+        <input id="signer-id" placeholder="e.g. signer-01" autocomplete="off" />
+      </label>
+      <label>Clip length (frames)
+        <input id="clip-frames" type="number" min="30" max="60" value="45" />
+      </label>
+      <label>Lighting
+        <select id="lighting">
+          <option>indoor-day</option>
+          <option>indoor-night</option>
+          <option>outdoor</option>
+          <option>backlit</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="form-row" style="margin-top:14px;">
+      <label style="flex:1 1 100%;">Sign
+        <input id="sign-search" placeholder="Search sign… (gloss, category)" autocomplete="off" />
+      </label>
+    </div>
+    <div class="sign-picker" id="sign-picker"></div>
+
+    <div class="btn-row">
+      <button class="btn btn-primary" id="btn-record">● Record</button>
+      <button class="btn btn-secondary" id="btn-save" disabled>Save clip</button>
+      <button class="btn btn-warning" id="btn-discard" disabled>Discard</button>
+      <button class="btn btn-danger" id="btn-unknown">Record IDLE / UNKNOWN</button>
+    </div>
+
+    <div class="tips">
+      <b style="color:var(--accent-warn)">Record with variation</b> — repeat each
+      sign at different distances, camera angles, lighting, backgrounds and sleeve
+      types. Target: <b id="tip-target">≥ 60 clips / sign across ≥ 5 signers</b>.
+      Use varied signer IDs (one per person/device). For dynamic signs, perform
+      one full motion per clip; for static signs, hold the shape steady.
+    </div>
+  </section>
+
+  <!-- Progress dashboard -->
+  <section class="panel" style="grid-column: 1 / -1;">
+    <div class="panel-header">
+      <span class="panel-icon">📊</span>
+      <h2>Collection Progress</h2>
+      <button class="btn btn-secondary" id="btn-refresh" style="margin-left:auto;">Refresh</button>
+    </div>
+    <div style="overflow-x:auto;">
+      <table id="progress-table">
+        <thead>
+          <tr><th>Sign</th><th>Type</th><th>Hands</th><th>Clips</th><th>Signers</th><th>Progress</th><th>Status</th></tr>
+        </thead>
+        <tbody id="progress-body"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<div id="toast-container"></div>
+<script type="module" src="/collect.js?v=3.1"></script>
+</body>
+</html>

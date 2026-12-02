@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#059669" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#059669" stop-opacity="0.05"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+
+  <!-- Background card -->
+  <rect x="4" y="4" width="312" height="312" rx="20" fill="url(#bgGrad)" stroke="#059669" stroke-width="1.8" stroke-opacity="0.6"/>
+  <rect x="12" y="12" width="296" height="296" rx="16" fill="url(#cardGrad)"/>
+
+  <!-- Header Banner -->
+  <rect x="16" y="16" width="288" height="42" rx="10" fill="#059669" fill-opacity="0.22" stroke="#059669" stroke-width="1" stroke-opacity="0.4"/>
+  <text x="30" y="43" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="18" font-weight="700" letter-spacing="0.5">NAMASTE</text>
+  <rect x="200" y="24" width="94" height="24" rx="12" fill="#059669" fill-opacity="0.6"/>
+  <text x="247" y="40" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.5" font-weight="600" text-anchor="middle">2 Hands · Static</text>
+
+  <!-- Hand Graphic Stage -->
+  <g id="hand-illustration" transform="translate(0, 5)">
+    
+    <g transform="translate(160, 145) scale(1.0)">
+      <!-- Left Hand in prayer -->
+      <path d="M0,-85 C-10,-80 -25,-50 -25,-10 C-25,20 -15,45 0,55 Z" fill="#F8FAFC" stroke="#0F172A" stroke-width="3"/>
+      <!-- Right Hand in prayer -->
+      <path d="M0,-85 C10,-80 25,-50 25,-10 C25,20 15,45 0,55 Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="3"/>
+      <!-- Center seam -->
+      <line x1="0" y1="-85" x2="0" y2="55" stroke="#34D399" stroke-width="2.5"/>
+      <!-- Left thumb -->
+      <path d="M-12,15 C-24,10 -28,22 -15,32 Z" fill="#E2E8F0" stroke="#0F172A" stroke-width="2.5"/>
+      <!-- Right thumb -->
+      <path d="M12,15 C24,10 28,22 15,32 Z" fill="#E2E8F0" stroke="#0F172A" stroke-width="2.5"/>
+    </g>
+  </g>
+
+  <!-- Motion Overlay -->
+  
+
+  <!-- Footer Guide Box -->
+  <rect x="16" y="260" width="288" height="44" rx="10" fill="#090D16" fill-opacity="0.88" stroke="#334155" stroke-width="1"/>
+  <circle cx="34" cy="282" r="5" fill="#34D399"/>
+  <text x="48" y="286" fill="#F1F5F9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.5" font-weight="500">Press both palms together at chest</text>
+</svg>

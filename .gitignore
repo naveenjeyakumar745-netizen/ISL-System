@@ -1,0 +1,26 @@
+# Python & test caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+venv/
+.venv/
+.env
+
+# Archives and backups (exceeds GitHub file size limits)
+*.zip
+*.backup
+
+# Raw datasets & downloads (can be regenerated / re-imported)
+data/raw/
+data/downloads/
+
+# Oversized model binaries (>50-100 MB GitHub limit)
+backend/models/model_100/baseline_rf.pkl
+backend/models/model_8_backup/
+backend/models/*/baseline_svm.pkl
+legacy/model/*.pkl
+
+# Temporary scratch outputs
+test_*.docx
+test_*.pdf

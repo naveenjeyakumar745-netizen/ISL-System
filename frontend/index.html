@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Real-Time ISL Communication System</title>
+    <link rel="icon" href="data:,">
+  <meta name="description" content="Real-Time Intelligent Indian Sign Language Communication System using MediaPipe, Machine Learning, and Text-to-Speech." />
+
+  <!-- Socket.IO client (vendored locally, no CDN needed) -->
+  <script src="/vendor/socket.io.min.js"></script>
+
+  <!-- MediaPipe Tasks Vision is imported from /app.js (vendored, offline) -->
+  <link rel="stylesheet" href="style.css?v=2.2" />
+</head>
+<body>
+
+  <!-- ── HEADER ─────────────────────────────────────────────── -->
+  <header id="main-header">
+    <div class="header-inner">
+      <div class="header-brand">
+        <div class="brand-icon">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="24" cy="24" r="24" fill="url(#brandGrad)"/>
+            <path d="M16 30 Q14 20 20 14 Q22 10 24 14 L24 26" stroke="white" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+            <path d="M24 14 Q26 10 28 14 L28 26" stroke="white" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+            <path d="M28 16 Q30 12 32 16 L32 26" stroke="white" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+            <path d="M32 19 Q34 16 35 20 L35 26" stroke="white" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+            <path d="M14 30 Q16 36 24 36 Q32 36 35 30" stroke="white" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+            <defs>
+              <linearGradient id="brandGrad" x1="0" y1="0" x2="48" y2="48">
+                <stop offset="0%" stop-color="#6C63FF"/>
+                <stop offset="100%" stop-color="#FF6584"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>Real-Time Intelligent Indian Sign Language</h1>
+          <p>Two-hand recognition &nbsp;·&nbsp; <a href="/collect" style="color:var(--accent-secondary);text-decoration:none;">Data Collection →</a></p>
+        </div>
+      </div>
+
+      <!-- Status Indicators -->
+      <div class="status-bar" id="status-bar">
+        <!-- Mode Switcher: 8-Sign (Original) vs 100-Sign -->
+        <div class="mode-switcher" id="mode-switcher" style="display:flex; align-items:center; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.15); border-radius:20px; padding:2px; gap:3px; margin-right:8px;">
+          <button id="btn-mode-8" class="mode-toggle-btn active" style="background:#6C63FF; color:#fff; border:none; padding:4px 10px; border-radius:14px; font-size:11px; font-weight:700; cursor:pointer;" title="Original 8 foundational signs (97.8% accuracy)">🎯 8 Signs (Original)</button>
+          <button id="btn-mode-100" class="mode-toggle-btn" style="background:transparent; color:#888; border:none; padding:4px 10px; border-radius:14px; font-size:11px; font-weight:600; cursor:pointer;" title="Expanded 100 signs vocabulary">🌐 100 Signs</button>
+        </div>
+        <div class="status-pill" id="status-camera">
+          <span class="status-dot"></span>
+          <span class="status-label">Camera</span>
+          <span class="status-value" id="val-camera">Connecting…</span>
+        </div>
+        <div class="status-pill" id="status-hand">
+          <span class="status-dot"></span>
+          <span class="status-label">Hands</span>
+          <span class="status-value" id="val-hand">0 / 2</span>
+        </div>
+        <div class="status-pill" id="status-ml">
+          <span class="status-dot"></span>
+          <span class="status-label">Model</span>
+          <span class="status-value" id="val-ml">Loading…</span>
+        </div>
+        <div class="status-pill" id="status-backend">
+          <span class="status-dot"></span>
+          <span class="status-label">Backend</span>
+          <span class="status-value" id="val-backend">Connecting…</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── MAIN CONTENT ───────────────────────────────────────── -->
+  <main id="dashboard">
+
+    <!-- ── LEFT: Camera Feed ───────────────────────── -->
+    <section class="panel camera-panel" id="camera-panel">
+      <div class="panel-header">
+        <span class="panel-icon">📷</span>
+        <h2>Live Camera Feed</h2>
+        <select id="camera-select" class="dict-search" style="max-width:140px; padding:4px 8px; font-size:12px; margin-left:8px; display:none;" title="Select Camera Device"></select>
+        <button id="btn-diagnostic" class="btn btn-secondary" style="padding:4px 10px; font-size:12px; margin-left:auto; display:flex; align-items:center; gap:5px;" title="Verify Hand Tracking Independently (Bypasses Classifier)">🛠️ Diagnostic: OFF</button>
+        <span class="panel-badge live-badge" id="live-badge" style="margin-left:8px;">● LIVE</span>
+      </div>
+
+      <div class="camera-container" id="camera-container">
+        <video id="input-video" playsinline autoplay muted></video>
+        <canvas id="output-canvas"></canvas>
+
+        <!-- Diagnostic Telemetry HUD -->
+        <div id="diagnostic-hud" style="display:none; position:absolute; bottom:10px; left:10px; right:10px; z-index:10; background:rgba(10, 12, 20, 0.92); border:1px solid #6C63FF; border-radius:10px; padding:10px 14px; font-family:var(--font-mono); font-size:11px; backdrop-filter:blur(8px); pointer-events:none;">
+          <div style="display:flex; justify-content:space-between; border-bottom:1px solid rgba(255,255,255,0.1); padding-bottom:4px; margin-bottom:6px;">
+            <span style="color:#00F0FF; font-weight:bold;">🛠️ LIVE DIAGNOSTIC & TELEMETRY HUD</span>
+            <span id="diag-fps" style="color:#FFB830;">FPS: -- · Backend: GPU</span>
+          </div>
+          <div id="diag-hands-info" style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div id="diag-slot-0" style="color:#00D4AA;">Slot 0 (Left): Searching…</div>
+            <div id="diag-slot-1" style="color:#FF6584;">Slot 1 (Right): Searching…</div>
+          </div>
+          <div id="diag-pipeline-info" style="margin-top:6px; padding-top:6px; border-top:1px dashed rgba(255,255,255,0.15); display:grid; grid-template-columns:1fr 1fr; gap:6px; color:#E2E8F0;">
+            <div id="diag-pipe-feat">Features: 235-dim | Buffer: 0/45</div>
+            <div id="diag-pipe-pred">Class: — [Idx: -] | Conf: 0%</div>
+          </div>
+          <div id="diag-top5-info" style="margin-top:4px; font-size:10px; color:#A0AEC0;">
+            Top 5: —
+          </div>
+          <div id="diag-no-hands-warn" style="display:none; color:#FF4D6A; font-weight:bold; text-align:center; margin-top:4px;">
+            ⚠️ NO HAND DETECTED — Position hand within camera frame (30–60cm)
+          </div>
+        </div>
+
+        <!-- Overlay when no hand detected -->
+        <div class="camera-overlay" id="camera-overlay">
+          <div class="overlay-content">
+            <div class="hand-icon">✋</div>
+            <p id="overlay-msg">Show your hands to the camera</p>
+            <p class="overlay-sub">Ensure good lighting · Keep hands within frame</p>
+          </div>
+        </div>
+
+        <!-- Hands-out-of-frame warning -->
+        <div class="landmark-badge" id="hands-warning" style="display:none; border-color: var(--accent-danger); color: var(--accent-danger);">
+          ⚠ hands out of frame
+        </div>
+
+        <!-- Hands + landmark count badge -->
+        <div class="landmark-badge" id="landmark-badge">
+          <span id="hands-count">0</span>&nbsp;hands · <span id="landmark-count">0</span>&nbsp;landmarks
+        </div>
+      </div>
+
+      <!-- Gesture Quick Reference (compact strip, filled from signs.csv) -->
+      <div class="gesture-ref">
+        <p class="ref-title">Quick Reference · <span id="ref-active-label">Click any sign to preview</span></p>
+        <div class="ref-signs" id="ref-signs-strip"></div>
+      </div>
+    </section>
+
+    <!-- ── RIGHT COLUMN ────────────────────────────── -->
+    <div class="right-column">
+
+      <!-- Detected Sign -->
+      <section class="panel sign-panel" id="sign-panel">
+        <div class="panel-header">
+          <span class="panel-icon">🔍</span>
+          <h2>Detected Sign</h2>
+        </div>
+
+        <div class="sign-display">
+          <div class="detected-sign" id="detected-sign">Ready (Show Hands)</div>
+          <div class="confidence-row">
+            <span class="conf-label">Confidence</span>
+            <div class="conf-bar-wrap">
+              <div class="conf-bar" id="conf-bar" style="width:0%"></div>
+            </div>
+            <span class="conf-value" id="conf-value">0%</span>
+          </div>
+        </div>
+
+        <!-- Top 3 predictions -->
+        <div class="top3-section">
+          <p class="top3-title">Top Predictions</p>
+          <div class="top3-list" id="top3-list">
+            <div class="top3-item" id="top3-0"><span class="t3-rank">1</span><span class="t3-name">—</span><span class="t3-bar-wrap"><span class="t3-bar"></span></span><span class="t3-pct">—</span></div>
+            <div class="top3-item" id="top3-1"><span class="t3-rank">2</span><span class="t3-name">—</span><span class="t3-bar-wrap"><span class="t3-bar"></span></span><span class="t3-pct">—</span></div>
+            <div class="top3-item" id="top3-2"><span class="t3-rank">3</span><span class="t3-name">—</span><span class="t3-bar-wrap"><span class="t3-bar"></span></span><span class="t3-pct">—</span></div>
+          </div>
+        </div>
+
+        <!-- Add mode + gate/hold indicator -->
+        <div class="hold-indicator">
+          <div class="hold-ring" id="hold-ring">
+            <svg viewBox="0 0 64 64">
+              <circle cx="32" cy="32" r="28" class="hold-track"/>
+              <circle cx="32" cy="32" r="28" class="hold-progress" id="hold-progress" style="stroke-dashoffset:176"/>
+            </svg>
+            <span class="hold-label" id="hold-label">Hold<br/>to add</span>
+          </div>
+          <div style="flex:1; min-width:180px;">
+            <p class="hold-hint" id="gate-status">Word trigger: waiting for model…</p>
+            <label class="voice-label" style="display:flex; gap:8px; align-items:center; margin-top:8px;">
+              Add mode
+              <select id="add-mode" class="dict-search" style="max-width:160px; padding:6px 8px;">
+                <option value="gate">Auto (confidence gate)</option>
+                <option value="hold">Auto (hold 2 s)</option>
+                <option value="manual">Manual only</option>
+              </select>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sentence Builder -->
+      <section class="panel sentence-panel" id="sentence-panel">
+        <div class="panel-header">
+          <span class="panel-icon">📝</span>
+          <h2>Sentence Builder</h2>
+        </div>
+
+        <div class="sentence-display-wrap">
+          <div class="sentence-display" id="sentence-display">
+            <span class="sentence-placeholder" id="sentence-placeholder">Your sentence will appear here…</span>
+            <span id="sentence-text"></span>
+            <span class="cursor-blink">|</span>
+          </div>
+        </div>
+
+        <!-- Word chips -->
+        <div class="word-chips" id="word-chips"></div>
+
+        <!-- Controls -->
+        <div class="sentence-controls">
+          <button class="btn btn-primary" id="btn-add-word" title="Add current detected sign to sentence">
+            <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z"/></svg>
+            Add Word
+          </button>
+          <button class="btn btn-secondary" id="btn-space" title="Add a space">
+            <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M2 9a1 1 0 011-1h14a1 1 0 110 2H3a1 1 0 01-1-1z" clip-rule="evenodd"/></svg>
+            Space
+          </button>
+          <button class="btn btn-warning" id="btn-backspace" title="Remove last word">
+            <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M6.707 4.879A3 3 0 018.828 4H15a3 3 0 013 3v6a3 3 0 01-3 3H8.828a3 3 0 01-2.12-.879l-4.415-4.414a1 1 0 010-1.414l4.414-4.414zm4 2.414a1 1 0 00-1.414 1.414L10.586 10l-1.293 1.293a1 1 0 101.414 1.414L12 11.414l1.293 1.293a1 1 0 001.414-1.414L13.414 10l1.293-1.293a1 1 0 00-1.414-1.414L12 8.586l-1.293-1.293z" clip-rule="evenodd"/></svg>
+            Backspace
+          </button>
+          <button class="btn btn-danger" id="btn-clear" title="Clear entire sentence">
+            <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M9 2a1 1 0 00-.894.553L7.382 4H4a1 1 0 000 2v10a2 2 0 002 2h8a2 2 0 002-2V6a1 1 0 100-2h-3.382l-.724-1.447A1 1 0 0011 2H9zM7 8a1 1 0 012 0v6a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v6a1 1 0 102 0V8a1 1 0 00-1-1z" clip-rule="evenodd"/></svg>
+            Clear
+          </button>
+        </div>
+      </section>
+
+      <!-- Text-to-Speech -->
+      <section class="panel tts-panel" id="tts-panel">
+        <div class="panel-header">
+          <span class="panel-icon">🔊</span>
+          <h2>Text-to-Speech</h2>
+        </div>
+
+        <div class="tts-controls">
+          <button class="btn btn-speak" id="btn-speak">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            </svg>
+            Speak Sentence
+          </button>
+          <button class="btn btn-stop" id="btn-stop-speech">
+            <svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+            Stop
+          </button>
+        </div>
+
+        <!-- Voice settings -->
+        <div class="voice-settings">
+          <label class="voice-label">
+            Language
+            <select id="speech-lang" class="dict-search" style="max-width:130px; padding:6px 8px;">
+              <option value="en-IN" selected>en-IN</option>
+              <option value="ta-IN">ta-IN</option>
+              <option value="hi-IN">hi-IN</option>
+            </select>
+          </label>
+          <label class="voice-label">
+            Rate
+            <input type="range" id="speech-rate" min="0.5" max="2" step="0.1" value="0.9" />
+            <span id="rate-val">0.9×</span>
+          </label>
+          <label class="voice-label">
+            Pitch
+            <input type="range" id="speech-pitch" min="0.5" max="2" step="0.1" value="1.0" />
+            <span id="pitch-val">1.0</span>
+          </label>
+        </div>
+
+        <!-- Waveform animation -->
+        <div class="waveform" id="waveform">
+          <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+          <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+          <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+        </div>
+      </section>
+
+    </div><!-- end .right-column -->
+  </main>
+
+  <!-- ── SIGN LANGUAGE DICTIONARY (100 Signs) ─────────────────── -->
+  <section id="sign-dictionary" class="sign-dictionary">
+    <div class="dict-inner">
+
+      <!-- Header -->
+      <div class="dict-header">
+        <div class="dict-title-group">
+          <span class="dict-icon">🤟</span>
+          <div>
+            <h2 class="dict-title">ISL Sign Language Dictionary</h2>
+            <p class="dict-subtitle">100 Indian Sign Language gestures — click any card to highlight it in the detector</p>
+          </div>
+        </div>
+        <div class="dict-stats">
+          <div class="dict-stat"><span class="stat-num" id="dict-total">100</span><span class="stat-label">Total Signs</span></div>
+          <div class="dict-stat"><span class="stat-num" id="dict-shown">100</span><span class="stat-label">Showing</span></div>
+        </div>
+      </div>
+
+      <!-- Search & Filter -->
+      <div class="dict-controls">
+        <div class="dict-search-wrap">
+          <svg class="search-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M12.9 14.32a8 8 0 111.414-1.414l4.387 4.387a1 1 0 01-1.414 1.414l-4.387-4.387zM8 14A6 6 0 108 2a6 6 0 000 12z" clip-rule="evenodd"/></svg>
+          <input type="text" id="dict-search" placeholder="Search signs… (e.g. Hello, A, Water)" class="dict-search" />
+          <button class="dict-clear-search" id="dict-clear-search" title="Clear search">&times;</button>
+        </div>
+        <div class="dict-filters" id="dict-filters">
+          <button class="dict-filter-btn active" data-cat="all">All</button>
+          <button class="dict-filter-btn" data-cat="original8" style="background:rgba(108, 99, 255, 0.2); border-color:#6C63FF; color:#6C63FF; font-weight:700;">🎯 Original 8 Signs</button>
+          <button class="dict-filter-btn" data-cat="verified" style="background:rgba(0, 240, 255, 0.15); border-color:#00F0FF; color:#00F0FF; font-weight:600;">✨ Verified Demo (45)</button>
+          <button class="dict-filter-btn" data-cat="alphabet">A–Z Alphabet</button>
+          <button class="dict-filter-btn" data-cat="numbers">Numbers</button>
+          <button class="dict-filter-btn" data-cat="greetings">Greetings</button>
+          <button class="dict-filter-btn" data-cat="emotions">Emotions</button>
+          <button class="dict-filter-btn" data-cat="family">Family</button>
+          <button class="dict-filter-btn" data-cat="actions">Actions</button>
+          <button class="dict-filter-btn" data-cat="objects">Objects</button>
+          <button class="dict-filter-btn" data-cat="questions">Questions</button>
+        </div>
+        <div class="dict-filters" id="dict-type-filters">
+          <button class="dict-filter-btn active" data-type="all">Any type</button>
+          <button class="dict-filter-btn" data-type="static">Static</button>
+          <button class="dict-filter-btn" data-type="dynamic">Dynamic</button>
+        </div>
+        <div class="dict-filters" id="dict-hands-filters">
+          <button class="dict-filter-btn active" data-hands="all">Any hands</button>
+          <button class="dict-filter-btn" data-hands="1">1 hand</button>
+          <button class="dict-filter-btn" data-hands="2">2 hands</button>
+        </div>
+      </div>
+
+      <!-- Cards Grid -->
+      <div class="dict-grid" id="dict-grid"></div>
+
+      <!-- No results -->
+      <div class="dict-empty" id="dict-empty" style="display:none;">
+        <div class="dict-empty-icon">🔍</div>
+        <p>No signs found for "<span id="dict-empty-query"></span>"</p>
+        <button class="btn btn-secondary" onclick="document.getElementById('dict-search').value='';filterDict();">Clear Search</button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── SIGN DETAIL REFERENCE MODAL ─────────────────────────────── -->
+  <div id="sign-modal" class="sign-modal-backdrop" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="modal-sign-title">
+    <div class="sign-modal-box">
+      <button class="sign-modal-close" id="sign-modal-close" aria-label="Close dialog">&times;</button>
+      <div class="sign-modal-content">
+        <div class="sign-modal-preview">
+          <img id="modal-sign-img" class="sign-modal-img" src="" alt="Sign visual reference" />
+          <div class="sign-modal-badge-group">
+            <span class="sign-modal-badge" id="modal-sign-id">#001</span>
+            <span class="sign-modal-badge" id="modal-sign-cat">Alphabet</span>
+            <span class="sign-modal-badge" id="modal-sign-meta">1 Hand · Static</span>
+          </div>
+        </div>
+        <div class="sign-modal-details">
+          <div class="sign-modal-header">
+            <span class="sign-modal-emoji" id="modal-sign-emoji">🤟</span>
+            <div>
+              <h3 class="sign-modal-title" id="modal-sign-title">Sign Name</h3>
+              <p class="sign-modal-subtitle" id="modal-sign-subtitle">Indian Sign Language Gesture</p>
+            </div>
+          </div>
+          <div class="sign-modal-body">
+            <div class="sign-guide-section">
+              <h4 class="sign-guide-heading">How to Sign:</h4>
+              <p class="sign-guide-text" id="modal-sign-guide">Instructions loading...</p>
+            </div>
+            <div class="sign-tips-section">
+              <h4 class="sign-guide-heading">Detection Tips:</h4>
+              <p class="sign-tips-text" id="modal-sign-tips">Tips loading...</p>
+            </div>
+          </div>
+          <div class="sign-modal-actions">
+            <button class="btn btn-primary" id="modal-btn-practice">
+              <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"/></svg>
+              Practice This Sign
+            </button>
+            <button class="btn btn-secondary" id="modal-btn-speak">
+              <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 3.5a.75.75 0 01.75.75v11.5a.75.75 0 01-1.28.53l-3.22-3.22H3.75A1.75 1.75 0 012 11.31V8.69c0-.966.784-1.75 1.75-1.75h2.5l3.22-3.22A.75.75 0 0110 3.5zm3.78 2.22a.75.75 0 011.06 0 6.5 6.5 0 010 8.56.75.75 0 11-1.06-1.06 5 5 0 000-6.44.75.75 0 010-1.06z"/></svg>
+              Speak
+            </button>
+            <button class="btn btn-secondary" id="modal-btn-add">
+              <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10.75 4.75a.75.75 0 00-1.5 0v4.5h-4.5a.75.75 0 000 1.5h4.5v4.5a.75.75 0 001.5 0v-4.5h4.5a.75.75 0 000-1.5h-4.5v-4.5z"/></svg>
+              Add to Sentence
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── TOAST NOTIFICATIONS ─────────────────────────────────── -->
+  <div id="toast-container"></div>
+
+  <script type="module" src="/app.js?v=3.2"></script>
+</body>
+</html>

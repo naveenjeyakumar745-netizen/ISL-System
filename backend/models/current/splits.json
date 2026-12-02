@@ -1,0 +1,14 @@
+{
+  "train_samples": 4800,
+  "test_samples": 1600,
+  "classes": [
+    "GOOD",
+    "HELLO",
+    "HELP",
+    "I LOVE YOU",
+    "NO",
+    "PLEASE",
+    "THANK YOU",
+    "YES"
+  ]
+}

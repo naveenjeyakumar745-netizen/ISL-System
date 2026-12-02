@@ -1,0 +1,22 @@
+{
+  "model_type": "sklearn",
+  "model_file": "baseline_rf.pkl",
+  "input_kind": "single_frame",
+  "labels": [
+    "GOOD",
+    "HELLO",
+    "HELP",
+    "I LOVE YOU",
+    "NO",
+    "PLEASE",
+    "THANK YOU",
+    "YES"
+  ],
+  "feature_dim": 63,
+  "window_t": 1,
+  "stride": 1,
+  "accuracy": 0.9925,
+  "onnx_accuracy": 0.9975,
+  "onnx_file": "model.onnx",
+  "created_at": "2026-10-29 00:45:33"
+}

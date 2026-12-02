@@ -1,0 +1,502 @@
+{
+  "001": {
+    "gloss": "A",
+    "instructions": "Make a fist with the thumb resting straight and upright alongside index finger.",
+    "tips": "Keep thumb vertical against side of palm, fingers curled tight."
+  },
+  "002": {
+    "gloss": "B",
+    "instructions": "Hold 4 fingers straight up together, fold thumb horizontally across palm.",
+    "tips": "Keep four fingers parallel and pressed together."
+  },
+  "003": {
+    "gloss": "C",
+    "instructions": "Curve fingers and thumb into a C-shape like holding a cup.",
+    "tips": "Keep palm facing sideways so C profile is visible to camera."
+  },
+  "004": {
+    "gloss": "D",
+    "instructions": "Hold index finger straight up, touch tips of thumb and middle finger in a circle.",
+    "tips": "Index finger stays vertical, ring and pinky rest against palm."
+  },
+  "005": {
+    "gloss": "E",
+    "instructions": "Curl all 4 fingers tightly down, tuck thumb horizontally underneath fingertips.",
+    "tips": "Do not let thumb stick up; all knuckles flexed flat."
+  },
+  "006": {
+    "gloss": "F",
+    "instructions": "Touch tip of index finger to tip of thumb forming an O, hold remaining 3 fingers upright.",
+    "tips": "Spread middle, ring, pinky fingers slightly apart."
+  },
+  "007": {
+    "gloss": "G",
+    "instructions": "Extend index finger horizontally pointing forward, thumb parallel above it.",
+    "tips": "Hand sideways, index and thumb pointing to the side/forward."
+  },
+  "008": {
+    "gloss": "H",
+    "instructions": "Extend index and middle fingers horizontally side-by-side pointing forward.",
+    "tips": "Keep index and middle fingers glued together horizontally."
+  },
+  "009": {
+    "gloss": "I",
+    "instructions": "Make a fist and extend only the pinky finger straight up.",
+    "tips": "Keep thumb locked over the other three curled fingers."
+  },
+  "010": {
+    "gloss": "J",
+    "instructions": "Extend pinky finger upright, trace the letter 'J' curve in the air with wrist.",
+    "tips": "Start high and sweep pinky downward and hook upward."
+  },
+  "011": {
+    "gloss": "K",
+    "instructions": "Extend index finger upright, middle finger forward at 45 degrees, place thumb tip at middle knuckle.",
+    "tips": "Palm faces forward; looks like a 'V' with thumb inside."
+  },
+  "012": {
+    "gloss": "L",
+    "instructions": "Extend index finger upright and thumb horizontally at 90 degrees forming an 'L'.",
+    "tips": "Keep angle between index and thumb sharp 90 degrees."
+  },
+  "013": {
+    "gloss": "M",
+    "instructions": "Fold 3 fingers (index, middle, ring) over thumb, thumb pokes between ring and pinky.",
+    "tips": "Show 3 knuckles resting over thumb."
+  },
+  "014": {
+    "gloss": "N",
+    "instructions": "Fold index and middle fingers over thumb, thumb pokes between middle and ring.",
+    "tips": "Show 2 knuckles resting over thumb."
+  },
+  "015": {
+    "gloss": "O",
+    "instructions": "Touch all fingertips together with thumb forming an 'O' circle.",
+    "tips": "Curve all fingers smoothly to meet the thumb tip."
+  },
+  "016": {
+    "gloss": "P",
+    "instructions": "Form 'K' handshape with index and middle fingers, point hand downward toward floor.",
+    "tips": "Index points straight down, middle finger angled."
+  },
+  "017": {
+    "gloss": "Q",
+    "instructions": "Form 'G' handshape with index and thumb, point both downward toward floor.",
+    "tips": "Hand pointed downward, index and thumb parallel."
+  },
+  "018": {
+    "gloss": "R",
+    "instructions": "Cross middle finger over index finger tightly (like wishing good luck).",
+    "tips": "Fingers upright and firmly crossed."
+  },
+  "019": {
+    "gloss": "S",
+    "instructions": "Make a tight fist with thumb folded horizontally across the front of all 4 fingers.",
+    "tips": "Thumb crosses across the front of fingers (differs from A)."
+  },
+  "020": {
+    "gloss": "T",
+    "instructions": "Make a fist with thumb tucked between index and middle fingers.",
+    "tips": "Thumb tip pokes upward between index and middle knuckles."
+  },
+  "021": {
+    "gloss": "U",
+    "instructions": "Hold index and middle fingers straight up together side-by-side.",
+    "tips": "Keep index and middle tightly touching."
+  },
+  "022": {
+    "gloss": "V",
+    "instructions": "Hold index and middle fingers straight up spread apart in a 'V' peace sign.",
+    "tips": "Separate fingers in distinct V shape."
+  },
+  "023": {
+    "gloss": "W",
+    "instructions": "Hold index, middle, and ring fingers straight up spread apart forming a 'W'.",
+    "tips": "Thumb holds pinky down against palm."
+  },
+  "024": {
+    "gloss": "X",
+    "instructions": "Bend index finger into a hook like a pirate hook, tuck other fingers in a fist.",
+    "tips": "Only index first knuckle bends into a curved hook."
+  },
+  "025": {
+    "gloss": "Y",
+    "instructions": "Extend thumb and pinky finger out wide, curl middle three fingers against palm.",
+    "tips": "Shaka / phone handshape; extend pinky and thumb as wide as possible."
+  },
+  "026": {
+    "gloss": "Z",
+    "instructions": "Extend index finger, trace a 'Z' zigzag shape in the air.",
+    "tips": "Move across, diagonally down, and across to finish."
+  },
+  "027": {
+    "gloss": "ONE",
+    "instructions": "Hold index finger straight up, keep other fingers and thumb closed in fist.",
+    "tips": "Back of hand faces camera or palm forward."
+  },
+  "028": {
+    "gloss": "TWO",
+    "instructions": "Hold index and middle fingers straight up in a 'V' shape.",
+    "tips": "Clear separation between the two fingers."
+  },
+  "029": {
+    "gloss": "THREE",
+    "instructions": "Extend thumb, index, and middle fingers upward spread out.",
+    "tips": "Ring and pinky curled down into palm."
+  },
+  "030": {
+    "gloss": "FOUR",
+    "instructions": "Hold 4 fingers straight up together, fold thumb into palm.",
+    "tips": "All 4 fingers parallel and vertical."
+  },
+  "031": {
+    "gloss": "FIVE",
+    "instructions": "Spread all five fingers wide with palm facing forward.",
+    "tips": "Open hand fully with fingers splayed."
+  },
+  "032": {
+    "gloss": "SIX",
+    "instructions": "Touch pinky fingertip to thumb tip with other 3 fingers upright.",
+    "tips": "Form a circle with thumb and pinky."
+  },
+  "033": {
+    "gloss": "SEVEN",
+    "instructions": "Touch ring fingertip to thumb tip with index, middle, and pinky upright.",
+    "tips": "Form circle with thumb and ring finger."
+  },
+  "034": {
+    "gloss": "EIGHT",
+    "instructions": "Touch middle fingertip to thumb tip with index, ring, and pinky upright.",
+    "tips": "Form circle with thumb and middle finger."
+  },
+  "035": {
+    "gloss": "NINE",
+    "instructions": "Touch index fingertip to thumb tip in circle with middle, ring, pinky upright.",
+    "tips": "Resembles the 'F' handshape."
+  },
+  "036": {
+    "gloss": "TEN",
+    "instructions": "Form a thumbs-up fist and gently shake or rotate wrist side-to-side.",
+    "tips": "Thumb pointing straight up with gentle wrist vibration."
+  },
+  "037": {
+    "gloss": "HELLO",
+    "instructions": "Place open palm near temple, sweep outward and slightly forward in a greeting salute.",
+    "tips": "Fluid outward wave motion from forehead."
+  },
+  "038": {
+    "gloss": "GOODBYE",
+    "instructions": "Hold open palm facing forward, bend 4 fingers up and down in a wave.",
+    "tips": "Standard parting wave gesture."
+  },
+  "039": {
+    "gloss": "THANK YOU",
+    "instructions": "Touch fingertips of flat open hand to chin/lips, move hand forward towards recipient.",
+    "tips": "Keep fingers together and flat, moving from mouth forward."
+  },
+  "040": {
+    "gloss": "PLEASE",
+    "instructions": "Rub flat open palm in circular clockwise motion against chest near heart.",
+    "tips": "Hand flat on sternum, 2-3 gentle circles."
+  },
+  "041": {
+    "gloss": "SORRY",
+    "instructions": "Rub closed fist in circular clockwise motion against center of chest.",
+    "tips": "Closed 'A' or 'S' fist rubbing against chest with apologetic expression."
+  },
+  "042": {
+    "gloss": "WELCOME",
+    "instructions": "Hold both hands open with palms facing upward, sweep both hands inward toward chest.",
+    "tips": "Bimanual welcoming gesture with both palms up."
+  },
+  "043": {
+    "gloss": "GOOD MORNING",
+    "instructions": "Left arm flat horizontal like horizon, right flat hand rises upward like the morning sun.",
+    "tips": "Right hand rises smoothly from behind left forearm."
+  },
+  "044": {
+    "gloss": "GOOD NIGHT",
+    "instructions": "Left arm flat horizontal, right hand arches over left arm and curves downward like sunset.",
+    "tips": "Right hand curves over left forearm and descends."
+  },
+  "045": {
+    "gloss": "HOW ARE YOU",
+    "instructions": "Both hands in ILY/curved thumbs-up pose at chest, roll outward and forward towards recipient.",
+    "tips": "Bimanual roll outward ending with open questioning posture."
+  },
+  "046": {
+    "gloss": "NICE TO MEET",
+    "instructions": "Both hands with index fingers pointing up, move inward until both index fingers touch in center.",
+    "tips": "Both hands represent two people coming together."
+  },
+  "047": {
+    "gloss": "NAMASTE",
+    "instructions": "Press both open palms and fingers together in prayer position (Anjali Mudra) at chest level.",
+    "tips": "Both palms flat against each other, fingers pointing straight up."
+  },
+  "048": {
+    "gloss": "FINE",
+    "instructions": "Spread fingers of open hand, touch thumb against center of chest with slight upward tap.",
+    "tips": "5-handshape with thumb touching sternum."
+  },
+  "049": {
+    "gloss": "HAPPY",
+    "instructions": "Both open hands brush upward across chest repeatedly in light buoyant flutter.",
+    "tips": "Upward brushing sweeps with cheerful expression."
+  },
+  "050": {
+    "gloss": "SAD",
+    "instructions": "Open hand held before face with fingers drooping limp, drawing downward as head slightly bows.",
+    "tips": "Downward motion with somber facial cue."
+  },
+  "051": {
+    "gloss": "ANGRY",
+    "instructions": "Tense claw-shaped hand in front of face pulling outward with tense facial expression.",
+    "tips": "Claw hand tenses and pulls forward from face."
+  },
+  "052": {
+    "gloss": "AFRAID",
+    "instructions": "Both open hands held up defensively in front of chest, trembling with fingers splayed.",
+    "tips": "Quick trembling motion with palms facing body."
+  },
+  "053": {
+    "gloss": "LOVE",
+    "instructions": "Cross both arms over chest with closed fists hugging opposite shoulders.",
+    "tips": "Fists crossed over heart in a secure hug."
+  },
+  "054": {
+    "gloss": "I LOVE YOU",
+    "instructions": "Extend thumb, index finger, and pinky finger simultaneously with palm facing recipient.",
+    "tips": "Universal ILY sign: thumb (I), index (L), pinky (Y)."
+  },
+  "055": {
+    "gloss": "TIRED",
+    "instructions": "Both hands curved against chest, droop downward limply as shoulders relax.",
+    "tips": "Hands sink downward as if releasing breath."
+  },
+  "056": {
+    "gloss": "EXCITED",
+    "instructions": "Both hands with middle fingers bent inward, flicking upward alternatively against chest.",
+    "tips": "Alternating upward chest flicking motions."
+  },
+  "057": {
+    "gloss": "CONFUSED",
+    "instructions": "Curved claw hand rotating near temple with alternating questioning wrist twists.",
+    "tips": "Claw hand turns back and forth near forehead."
+  },
+  "058": {
+    "gloss": "BORED",
+    "instructions": "Index finger touches tip of nose or cheek and twists slightly in a sighing gesture.",
+    "tips": "Gentle twist of index finger at side of nose."
+  },
+  "059": {
+    "gloss": "SURPRISED",
+    "instructions": "Closed fists held near eyes suddenly pop open wide with fingers splayed.",
+    "tips": "Explosive opening of hands with wide eyes."
+  },
+  "060": {
+    "gloss": "PAIN",
+    "instructions": "Both index fingers pointing towards each other, twisting sharply with pained facial cue.",
+    "tips": "Index fingers jab towards each other near location of pain."
+  },
+  "061": {
+    "gloss": "MOTHER",
+    "instructions": "Open hand with fingers spread, tap thumb against side of chin twice.",
+    "tips": "Thumb taps lower chin twice."
+  },
+  "062": {
+    "gloss": "FATHER",
+    "instructions": "Open hand with fingers spread, tap thumb against forehead twice.",
+    "tips": "Thumb taps forehead twice."
+  },
+  "063": {
+    "gloss": "SISTER",
+    "instructions": "Right A-fist touches chin, then moves downward onto left horizontal index finger.",
+    "tips": "Female indicator (chin) followed by sibling sign."
+  },
+  "064": {
+    "gloss": "BROTHER",
+    "instructions": "Right A-fist touches forehead, then moves downward onto left horizontal index finger.",
+    "tips": "Male indicator (forehead) followed by sibling sign."
+  },
+  "065": {
+    "gloss": "FAMILY",
+    "instructions": "Both hands form 'F' shapes (thumb+index circle), circle outward and touch pinkies together.",
+    "tips": "Complete circular embrace ending with hands joined."
+  },
+  "066": {
+    "gloss": "FRIEND",
+    "instructions": "Both index fingers hook together like chain links, then flip and hook in opposite direction.",
+    "tips": "Interlocking finger hooks symbolizing connection."
+  },
+  "067": {
+    "gloss": "TEACHER",
+    "instructions": "Both flat-O hands near forehead move forward simultaneously, then drop down into person suffix.",
+    "tips": "Taking knowledge from head and passing it forward."
+  },
+  "068": {
+    "gloss": "DOCTOR",
+    "instructions": "Right index and middle fingers tap twice on inside of left wrist checking pulse.",
+    "tips": "Two fingers tapping radial pulse on left wrist."
+  },
+  "069": {
+    "gloss": "BABY",
+    "instructions": "Both arms crossed in front of body cradling an imaginary baby, rocking gently side to side.",
+    "tips": "Gentle side-to-side cradling movement."
+  },
+  "070": {
+    "gloss": "GRANDMA",
+    "instructions": "Open hand with thumb at chin, bounces outward in two small forward arcs.",
+    "tips": "Mother sign extended one generation forward."
+  },
+  "071": {
+    "gloss": "EAT",
+    "instructions": "Bring tapered fingertips of flat-O hand to mouth in eating motion twice.",
+    "tips": "Fingertips tap lips twice."
+  },
+  "072": {
+    "gloss": "DRINK",
+    "instructions": "Form C-shape as if holding a cup or glass, tilt toward mouth as if drinking.",
+    "tips": "Wrist tilts cup back towards open lips."
+  },
+  "073": {
+    "gloss": "SLEEP",
+    "instructions": "Press flat palms together, tilt head to rest cheek against hands with eyes closed.",
+    "tips": "Head rests on tilted praying hands."
+  },
+  "074": {
+    "gloss": "WALK",
+    "instructions": "Right hand inverted with index and middle fingers stepping forward alternatively like walking legs.",
+    "tips": "Two fingers alternate stepping forward onto imaginary ground."
+  },
+  "075": {
+    "gloss": "RUN",
+    "instructions": "Both hands with index fingers hooked around thumbs, pumping forward and back in rapid running motion.",
+    "tips": "Quick alternating athletic pumping motion."
+  },
+  "076": {
+    "gloss": "HELP",
+    "instructions": "Left flat palm facing up, right hand in thumbs-up fist placed on left palm and lifted upward together.",
+    "tips": "Left hand physically lifts and supports right fist."
+  },
+  "077": {
+    "gloss": "STOP",
+    "instructions": "Right open hand brings knife edge down sharply into open flat left palm.",
+    "tips": "Decisive downward chop onto horizontal left palm."
+  },
+  "078": {
+    "gloss": "GO",
+    "instructions": "Both hands with index fingers pointing forward, flick outward away from body.",
+    "tips": "Quick forward flicking motion."
+  },
+  "079": {
+    "gloss": "COME",
+    "instructions": "Both hands with open palms facing inward, beckon fingers towards body.",
+    "tips": "Welcoming beckoning motion towards chest."
+  },
+  "080": {
+    "gloss": "SIT",
+    "instructions": "Right curved index and middle fingers hook down over left horizontal index and middle fingers.",
+    "tips": "Right fingers sit astride left fingers like legs on a bench."
+  },
+  "081": {
+    "gloss": "STAND",
+    "instructions": "Right inverted index and middle fingers (legs) stand upright on left flat open palm.",
+    "tips": "Two fingers stand firmly upright on horizontal palm platform."
+  },
+  "082": {
+    "gloss": "LISTEN",
+    "instructions": "Cupped hand placed behind ear leaning forward attentively.",
+    "tips": "Cup hand behind ear with listening expression."
+  },
+  "083": {
+    "gloss": "LOOK",
+    "instructions": "V-hand (index and middle fingers) pointing outward from eyes toward subject.",
+    "tips": "Two fingers point direction of sightline."
+  },
+  "084": {
+    "gloss": "WRITE",
+    "instructions": "Right hand mimics holding a pen, scribbling back and forth across left open flat palm.",
+    "tips": "Pen grip moving across open notebook palm."
+  },
+  "085": {
+    "gloss": "READ",
+    "instructions": "Left hand open flat as book page, right V-fingers scan down the page from top to bottom.",
+    "tips": "Two scanning fingers moving down left palm."
+  },
+  "086": {
+    "gloss": "WATER",
+    "instructions": "W-hand (three middle fingers upright) taps index finger against chin twice.",
+    "tips": "'W' handshape tapping side of mouth/chin."
+  },
+  "087": {
+    "gloss": "FOOD",
+    "instructions": "Flat-O tapered fingertips tap against lips twice.",
+    "tips": "Tapered fingertips brought to lips twice."
+  },
+  "088": {
+    "gloss": "BOOK",
+    "instructions": "Both flat palms touching side-by-side, then open outward with pinky edges joined like a book.",
+    "tips": "Palms open outward like turning open a book."
+  },
+  "089": {
+    "gloss": "PHONE",
+    "instructions": "Y-hand with thumb held to ear and pinky held toward mouth like a telephone handset.",
+    "tips": "Classic telephone handshape beside head."
+  },
+  "090": {
+    "gloss": "HOUSE",
+    "instructions": "Both flat hands touch at fingertips at an angle forming a roof gable, then move down walls.",
+    "tips": "Fingertips meet at peak, then hands slide apart down."
+  },
+  "091": {
+    "gloss": "SCHOOL",
+    "instructions": "Right open hand claps down horizontally across left open palm twice.",
+    "tips": "Two horizontal claps with palms flat."
+  },
+  "092": {
+    "gloss": "CAR",
+    "instructions": "Both hands in closed fists grip an imaginary steering wheel, turning left and right.",
+    "tips": "Turn imaginary steering wheel in front of chest."
+  },
+  "093": {
+    "gloss": "MONEY",
+    "instructions": "Thumb rubs repeatedly across index and middle fingertips in universal currency gesture.",
+    "tips": "Cash rubbing motion between thumb and fingertips."
+  },
+  "094": {
+    "gloss": "MEDICINE",
+    "instructions": "Right middle fingertip twists and grinds in center of left open palm (mortar & pestle).",
+    "tips": "Grinding motion in palm simulating pestle and mortar."
+  },
+  "095": {
+    "gloss": "TOILET",
+    "instructions": "T-hand (thumb tucked between index and middle fingers) shakes side-to-side gently.",
+    "tips": "T handshape shaken gently with wrist vibration."
+  },
+  "096": {
+    "gloss": "YES",
+    "instructions": "Closed fist held upright, nods up and down like a head nodding yes.",
+    "tips": "Fist bends at wrist mimicking nodding head."
+  },
+  "097": {
+    "gloss": "NO",
+    "instructions": "Index and middle fingers snap down shut firmly against thumb like a beak snapping closed.",
+    "tips": "Quick decisive snap shut of index, middle, and thumb."
+  },
+  "098": {
+    "gloss": "WHAT",
+    "instructions": "Both open hands held in front with palms facing up, shake side-to-side with questioning shrug.",
+    "tips": "Open palms facing ceiling with slight shrugging motion."
+  },
+  "099": {
+    "gloss": "WHERE",
+    "instructions": "Index finger pointing straight up, wags back and forth inquisitively.",
+    "tips": "Single upright index finger wagging like a metronome."
+  },
+  "100": {
+    "gloss": "GOOD",
+    "instructions": "Right flat hand touches chin, then moves downward to land palm-up on left open hand (or thumbs up).",
+    "tips": "Smooth downward motion landing on palm or firm thumbs up."
+  }
+}

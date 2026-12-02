@@ -1,0 +1,848 @@
+{
+  "labels": [
+    "A",
+    "AFRAID",
+    "ANGRY",
+    "B",
+    "BABY",
+    "BOOK",
+    "BORED",
+    "BROTHER",
+    "C",
+    "CAR",
+    "COME",
+    "CONFUSED",
+    "D",
+    "DOCTOR",
+    "DRINK",
+    "E",
+    "EAT",
+    "EIGHT",
+    "EXCITED",
+    "F",
+    "FAMILY",
+    "FATHER",
+    "FINE",
+    "FIVE",
+    "FOOD",
+    "FOUR",
+    "FRIEND",
+    "G",
+    "GO",
+    "GOOD",
+    "GOOD MORNING",
+    "GOOD NIGHT",
+    "GOODBYE",
+    "GRANDMA",
+    "H",
+    "HAPPY",
+    "HELLO",
+    "HELP",
+    "HOUSE",
+    "HOW ARE YOU",
+    "I",
+    "I LOVE YOU",
+    "J",
+    "K",
+    "L",
+    "LISTEN",
+    "LOOK",
+    "LOVE",
+    "M",
+    "MEDICINE",
+    "MONEY",
+    "MOTHER",
+    "N",
+    "NAMASTE",
+    "NICE TO MEET",
+    "NINE",
+    "NO",
+    "O",
+    "ONE",
+    "P",
+    "PAIN",
+    "PHONE",
+    "PLEASE",
+    "Q",
+    "R",
+    "READ",
+    "RUN",
+    "S",
+    "SAD",
+    "SCHOOL",
+    "SEVEN",
+    "SISTER",
+    "SIT",
+    "SIX",
+    "SLEEP",
+    "SORRY",
+    "STAND",
+    "STOP",
+    "SURPRISED",
+    "T",
+    "TEACHER",
+    "TEN",
+    "THANK YOU",
+    "THREE",
+    "TIRED",
+    "TOILET",
+    "TWO",
+    "U",
+    "UNKNOWN",
+    "V",
+    "W",
+    "WALK",
+    "WATER",
+    "WELCOME",
+    "WHAT",
+    "WHERE",
+    "WRITE",
+    "X",
+    "Y",
+    "YES",
+    "Z"
+  ],
+  "window": 45,
+  "feature_dim": 235,
+  "n_train": 17544,
+  "n_val": 4557,
+  "n_test": 4557,
+  "signers": [
+    "signer_01",
+    "signer_02",
+    "signer_03",
+    "signer_04",
+    "signer_05",
+    "signer_real_actions",
+    "signer_real_asl",
+    "signer_real_digits",
+    "signer_real_emotions",
+    "signer_real_twohand"
+  ],
+  "aug": 0,
+  "generated_at": "2026-10-28 21:55:00",
+  "temporal": {
+    "best_val_accuracy": 0.7125,
+    "test_accuracy": 0.7156,
+    "parameters": 523493
+  },
+  "serving_model": {
+    "name": "temporal_cnn_bigru",
+    "test_accuracy": 0.7156,
+    "latency": {
+      "mean_ms": 1.15,
+      "p50_ms": 1.12,
+      "p95_ms": 1.54,
+      "runs": 100
+    }
+  },
+  "top10_confused_pairs": [
+    {
+      "a": "DOCTOR",
+      "b": "WATER",
+      "errors": 27
+    },
+    {
+      "a": "K",
+      "b": "THREE",
+      "errors": 26
+    },
+    {
+      "a": "ANGRY",
+      "b": "C",
+      "errors": 25
+    },
+    {
+      "a": "EIGHT",
+      "b": "MEDICINE",
+      "errors": 25
+    },
+    {
+      "a": "FINE",
+      "b": "SURPRISED",
+      "errors": 25
+    },
+    {
+      "a": "PHONE",
+      "b": "Y",
+      "errors": 25
+    },
+    {
+      "a": "DRINK",
+      "b": "TOILET",
+      "errors": 24
+    },
+    {
+      "a": "BORED",
+      "b": "WHERE",
+      "errors": 23
+    },
+    {
+      "a": "I",
+      "b": "J",
+      "errors": 23
+    },
+    {
+      "a": "EAT",
+      "b": "FOOD",
+      "errors": 21
+    }
+  ],
+  "accuracy_by_type": {
+    "static": {
+      "accuracy": 0.7903,
+      "n": 2699
+    },
+    "dynamic": {
+      "accuracy": 0.601,
+      "n": 1822
+    }
+  },
+  "accuracy_by_hands": {
+    "1_hand": {
+      "accuracy": 0.6735,
+      "n": 3960
+    },
+    "2_hand": {
+      "accuracy": 1.0,
+      "n": 561
+    }
+  },
+  "per_class": {
+    "A": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 85
+    },
+    "AFRAID": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 25
+    },
+    "ANGRY": {
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1": 0.6667,
+      "support": 25
+    },
+    "B": {
+      "precision": 1.0,
+      "recall": 0.9765,
+      "f1": 0.9881,
+      "support": 85
+    },
+    "BABY": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 25
+    },
+    "BOOK": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 25
+    },
+    "BORED": {
+      "precision": 0.2,
+      "recall": 0.48,
+      "f1": 0.2824,
+      "support": 25
+    },
+    "BROTHER": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 25
+    },
+    "C": {
+      "precision": 1.0,
+      "recall": 0.7059,
+      "f1": 0.8276,
+      "support": 85
+    },
+    "CAR": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 25
+    },
+    "COME": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 25
+    },
+    "CONFUSED": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 25
+    },
+    "D": {
+      "precision": 1.0,
+      "recall": 0.9765,
+      "f1": 0.9881,
+      "support": 85
+    },
+    "DOCTOR": {
+      "precision": 0.2692,
+      "recall": 0.28,
+      "f1": 0.2745,
+      "support": 25
+    },
+    "DRINK": {
+      "precision": 0.1915,
+      "recall": 0.36,
+      "f1": 0.25,
+      "support": 25
+    },
+    "E": {
+      "precision": 1.0,
+      "recall": 0.9882,
+      "f1": 0.9941,
+      "support": 85
+    },
+    "EAT": {
+      "precision": 0.4348,
+      "recall": 0.4,
+      "f1": 0.4167,
+      "support": 25
+    },
+    "EIGHT": {
+      "precision": 1.0,
+      "recall": 0.5455,
+      "f1": 0.7059,
+      "support": 55
+    },
+    "EXCITED": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 25
+    },
+    "F": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 85
+    },
+    "FAMILY": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 25
+    },
+    "FATHER": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 25
+    },
+    "FINE": {
+      "precision": 0.0607,
+      "recall": 0.6,
+      "f1": 0.1103,
+      "support": 25
+    },
+    "FIVE": {
+      "precision": 1.0,
+      "recall": 0.5455,
+      "f1": 0.7059,
+      "support": 55
+    },
+    "FOOD": {
+      "precision": 0.3654,
+      "recall": 0.76,
+      "f1": 0.4935,
+      "support": 25
+    },
+    "FOUR": {
+      "precision": 1.0,
+      "recall": 0.9091,
+      "f1": 0.9524,
+      "support": 55
+    },
+    "FRIEND": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 25
+    },
+    "G": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 85
+    },
+    "GO": {
+      "precision": 0.2133,
+      "recall": 0.64,
+      "f1": 0.32,
+      "support": 25
+    },
+    "GOOD": {
+      "precision": 1.0,
+      "recall": 0.72,
+      "f1": 0.8372,
+      "support": 25
+    },
+    "GOOD MORNING": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 25
+    },
+    "GOOD NIGHT": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 25
+    },
+    "GOODBYE": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 25
+    },
+    "GRANDMA": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 25
+    },
+    "H": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 83
+    },
+    "HAPPY": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 86
+    },
+    "HELLO": {
+      "precision": 0.6667,
+      "recall": 0.2353,
+      "f1": 0.3478,
+      "support": 34
+    },
+    "HELP": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 25
+    },
+    "HOUSE": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 25
+    },
+    "HOW ARE YOU": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 25
+    },
+    "I": {
+      "precision": 0.8444,
+      "recall": 0.8941,
+      "f1": 0.8686,
+      "support": 85
+    },
+    "I LOVE YOU": {
+      "precision": 0.9667,
+      "recall": 0.8529,
+      "f1": 0.9062,
+      "support": 34
+    },
+    "J": {
+      "precision": 0.8659,
+      "recall": 0.8353,
+      "f1": 0.8503,
+      "support": 85
+    },
+    "K": {
+      "precision": 0.9155,
+      "recall": 0.7647,
+      "f1": 0.8333,
+      "support": 85
+    },
+    "L": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 84
+    },
+    "LISTEN": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 25
+    },
+    "LOOK": {
+      "precision": 0.1268,
+      "recall": 0.36,
+      "f1": 0.1875,
+      "support": 25
+    },
+    "LOVE": {
+      "precision": 1.0,
+      "recall": 0.7059,
+      "f1": 0.8276,
+      "support": 85
+    },
+    "M": {
+      "precision": 0.9831,
+      "recall": 0.6988,
+      "f1": 0.8169,
+      "support": 83
+    },
+    "MEDICINE": {
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1": 0.6667,
+      "support": 25
+    },
+    "MONEY": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 25
+    },
+    "MOTHER": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 25
+    },
+    "N": {
+      "precision": 1.0,
+      "recall": 0.7024,
+      "f1": 0.8252,
+      "support": 84
+    },
+    "NAMASTE": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 25
+    },
+    "NICE TO MEET": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 25
+    },
+    "NINE": {
+      "precision": 1.0,
+      "recall": 0.5455,
+      "f1": 0.7059,
+      "support": 55
+    },
+    "NO": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 25
+    },
+    "O": {
+      "precision": 0.9831,
+      "recall": 0.6824,
+      "f1": 0.8056,
+      "support": 85
+    },
+    "ONE": {
+      "precision": 1.0,
+      "recall": 0.5455,
+      "f1": 0.7059,
+      "support": 55
+    },
+    "P": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 85
+    },
+    "PAIN": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 25
+    },
+    "PHONE": {
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1": 0.6667,
+      "support": 25
+    },
+    "PLEASE": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 25
+    },
+    "Q": {
+      "precision": 1.0,
+      "recall": 0.6951,
+      "f1": 0.8201,
+      "support": 82
+    },
+    "R": {
+      "precision": 1.0,
+      "recall": 0.6941,
+      "f1": 0.8194,
+      "support": 85
+    },
+    "READ": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 25
+    },
+    "RUN": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 25
+    },
+    "S": {
+      "precision": 1.0,
+      "recall": 0.7059,
+      "f1": 0.8276,
+      "support": 85
+    },
+    "SAD": {
+      "precision": 0.0947,
+      "recall": 0.36,
+      "f1": 0.15,
+      "support": 25
+    },
+    "SCHOOL": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 25
+    },
+    "SEVEN": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 55
+    },
+    "SISTER": {
+      "precision": 0.2941,
+      "recall": 0.2,
+      "f1": 0.2381,
+      "support": 25
+    },
+    "SIT": {
+      "precision": 0.1589,
+      "recall": 0.68,
+      "f1": 0.2576,
+      "support": 25
+    },
+    "SIX": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 55
+    },
+    "SLEEP": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 25
+    },
+    "SORRY": {
+      "precision": 1.0,
+      "recall": 0.6269,
+      "f1": 0.7706,
+      "support": 67
+    },
+    "STAND": {
+      "precision": 0.1364,
+      "recall": 0.12,
+      "f1": 0.1277,
+      "support": 25
+    },
+    "STOP": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 25
+    },
+    "SURPRISED": {
+      "precision": 0.1,
+      "recall": 0.4,
+      "f1": 0.16,
+      "support": 25
+    },
+    "T": {
+      "precision": 1.0,
+      "recall": 0.6824,
+      "f1": 0.8112,
+      "support": 85
+    },
+    "TEACHER": {
+      "precision": 0.1333,
+      "recall": 0.08,
+      "f1": 0.1,
+      "support": 25
+    },
+    "TEN": {
+      "precision": 1.0,
+      "recall": 0.5455,
+      "f1": 0.7059,
+      "support": 55
+    },
+    "THANK YOU": {
+      "precision": 0.7674,
+      "recall": 0.9706,
+      "f1": 0.8571,
+      "support": 34
+    },
+    "THREE": {
+      "precision": 0.7101,
+      "recall": 0.8909,
+      "f1": 0.7903,
+      "support": 55
+    },
+    "TIRED": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 25
+    },
+    "TOILET": {
+      "precision": 0.1912,
+      "recall": 0.52,
+      "f1": 0.2796,
+      "support": 25
+    },
+    "TWO": {
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1": 0.6667,
+      "support": 50
+    },
+    "U": {
+      "precision": 0.9516,
+      "recall": 0.6941,
+      "f1": 0.8027,
+      "support": 85
+    },
+    "UNKNOWN": {
+      "precision": 1.0,
+      "recall": 0.9167,
+      "f1": 0.9565,
+      "support": 36
+    },
+    "V": {
+      "precision": 1.0,
+      "recall": 0.7024,
+      "f1": 0.8252,
+      "support": 84
+    },
+    "W": {
+      "precision": 1.0,
+      "recall": 0.6835,
+      "f1": 0.812,
+      "support": 79
+    },
+    "WALK": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 25
+    },
+    "WATER": {
+      "precision": 0.3265,
+      "recall": 0.64,
+      "f1": 0.4324,
+      "support": 25
+    },
+    "WELCOME": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 25
+    },
+    "WHAT": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 25
+    },
+    "WHERE": {
+      "precision": 0.2239,
+      "recall": 0.6,
+      "f1": 0.3261,
+      "support": 25
+    },
+    "WRITE": {
+      "precision": 0.2,
+      "recall": 0.28,
+      "f1": 0.2333,
+      "support": 25
+    },
+    "X": {
+      "precision": 1.0,
+      "recall": 0.6914,
+      "f1": 0.8175,
+      "support": 81
+    },
+    "Y": {
+      "precision": 1.0,
+      "recall": 0.7059,
+      "f1": 0.8276,
+      "support": 85
+    },
+    "YES": {
+      "precision": 0.125,
+      "recall": 0.68,
+      "f1": 0.2112,
+      "support": 25
+    },
+    "Z": {
+      "precision": 1.0,
+      "recall": 0.6914,
+      "f1": 0.8175,
+      "support": 81
+    }
+  },
+  "failing_signs": [
+    "BROTHER",
+    "COME",
+    "FATHER",
+    "GOOD NIGHT",
+    "GOODBYE",
+    "GRANDMA",
+    "LISTEN",
+    "MOTHER",
+    "NO",
+    "PAIN",
+    "PLEASE",
+    "SCHOOL",
+    "SLEEP",
+    "STOP",
+    "TIRED",
+    "TEACHER",
+    "STAND",
+    "SISTER",
+    "HELLO",
+    "DOCTOR",
+    "WRITE",
+    "DRINK",
+    "LOOK",
+    "SAD",
+    "EAT",
+    "SURPRISED",
+    "BORED"
+  ]
+}

@@ -1,0 +1,502 @@
+{
+  "A": {
+    "en": "a",
+    "ta": "",
+    "hi": ""
+  },
+  "B": {
+    "en": "b",
+    "ta": "",
+    "hi": ""
+  },
+  "C": {
+    "en": "c",
+    "ta": "",
+    "hi": ""
+  },
+  "D": {
+    "en": "d",
+    "ta": "",
+    "hi": ""
+  },
+  "E": {
+    "en": "e",
+    "ta": "",
+    "hi": ""
+  },
+  "F": {
+    "en": "f",
+    "ta": "",
+    "hi": ""
+  },
+  "G": {
+    "en": "g",
+    "ta": "",
+    "hi": ""
+  },
+  "H": {
+    "en": "h",
+    "ta": "",
+    "hi": ""
+  },
+  "I": {
+    "en": "i",
+    "ta": "",
+    "hi": ""
+  },
+  "J": {
+    "en": "j",
+    "ta": "",
+    "hi": ""
+  },
+  "K": {
+    "en": "k",
+    "ta": "",
+    "hi": ""
+  },
+  "L": {
+    "en": "l",
+    "ta": "",
+    "hi": ""
+  },
+  "M": {
+    "en": "m",
+    "ta": "",
+    "hi": ""
+  },
+  "N": {
+    "en": "n",
+    "ta": "",
+    "hi": ""
+  },
+  "O": {
+    "en": "o",
+    "ta": "",
+    "hi": ""
+  },
+  "P": {
+    "en": "p",
+    "ta": "",
+    "hi": ""
+  },
+  "Q": {
+    "en": "q",
+    "ta": "",
+    "hi": ""
+  },
+  "R": {
+    "en": "r",
+    "ta": "",
+    "hi": ""
+  },
+  "S": {
+    "en": "s",
+    "ta": "",
+    "hi": ""
+  },
+  "T": {
+    "en": "t",
+    "ta": "",
+    "hi": ""
+  },
+  "U": {
+    "en": "u",
+    "ta": "",
+    "hi": ""
+  },
+  "V": {
+    "en": "v",
+    "ta": "",
+    "hi": ""
+  },
+  "W": {
+    "en": "w",
+    "ta": "",
+    "hi": ""
+  },
+  "X": {
+    "en": "x",
+    "ta": "",
+    "hi": ""
+  },
+  "Y": {
+    "en": "y",
+    "ta": "",
+    "hi": ""
+  },
+  "Z": {
+    "en": "z",
+    "ta": "",
+    "hi": ""
+  },
+  "ONE": {
+    "en": "one",
+    "ta": "",
+    "hi": ""
+  },
+  "TWO": {
+    "en": "two",
+    "ta": "",
+    "hi": ""
+  },
+  "THREE": {
+    "en": "three",
+    "ta": "",
+    "hi": ""
+  },
+  "FOUR": {
+    "en": "four",
+    "ta": "",
+    "hi": ""
+  },
+  "FIVE": {
+    "en": "five",
+    "ta": "",
+    "hi": ""
+  },
+  "SIX": {
+    "en": "six",
+    "ta": "",
+    "hi": ""
+  },
+  "SEVEN": {
+    "en": "seven",
+    "ta": "",
+    "hi": ""
+  },
+  "EIGHT": {
+    "en": "eight",
+    "ta": "",
+    "hi": ""
+  },
+  "NINE": {
+    "en": "nine",
+    "ta": "",
+    "hi": ""
+  },
+  "TEN": {
+    "en": "ten",
+    "ta": "",
+    "hi": ""
+  },
+  "HELLO": {
+    "en": "hello",
+    "ta": "",
+    "hi": ""
+  },
+  "GOODBYE": {
+    "en": "goodbye",
+    "ta": "",
+    "hi": ""
+  },
+  "THANK YOU": {
+    "en": "thank you",
+    "ta": "",
+    "hi": ""
+  },
+  "PLEASE": {
+    "en": "please",
+    "ta": "",
+    "hi": ""
+  },
+  "SORRY": {
+    "en": "sorry",
+    "ta": "",
+    "hi": ""
+  },
+  "WELCOME": {
+    "en": "welcome",
+    "ta": "",
+    "hi": ""
+  },
+  "GOOD MORNING": {
+    "en": "good morning",
+    "ta": "",
+    "hi": ""
+  },
+  "GOOD NIGHT": {
+    "en": "good night",
+    "ta": "",
+    "hi": ""
+  },
+  "HOW ARE YOU": {
+    "en": "how are you",
+    "ta": "",
+    "hi": ""
+  },
+  "NICE TO MEET": {
+    "en": "nice to meet",
+    "ta": "",
+    "hi": ""
+  },
+  "NAMASTE": {
+    "en": "namaste",
+    "ta": "",
+    "hi": ""
+  },
+  "FINE": {
+    "en": "fine",
+    "ta": "",
+    "hi": ""
+  },
+  "HAPPY": {
+    "en": "happy",
+    "ta": "",
+    "hi": ""
+  },
+  "SAD": {
+    "en": "sad",
+    "ta": "",
+    "hi": ""
+  },
+  "ANGRY": {
+    "en": "angry",
+    "ta": "",
+    "hi": ""
+  },
+  "AFRAID": {
+    "en": "afraid",
+    "ta": "",
+    "hi": ""
+  },
+  "LOVE": {
+    "en": "love",
+    "ta": "",
+    "hi": ""
+  },
+  "I LOVE YOU": {
+    "en": "i love you",
+    "ta": "",
+    "hi": ""
+  },
+  "TIRED": {
+    "en": "tired",
+    "ta": "",
+    "hi": ""
+  },
+  "EXCITED": {
+    "en": "excited",
+    "ta": "",
+    "hi": ""
+  },
+  "CONFUSED": {
+    "en": "confused",
+    "ta": "",
+    "hi": ""
+  },
+  "BORED": {
+    "en": "bored",
+    "ta": "",
+    "hi": ""
+  },
+  "SURPRISED": {
+    "en": "surprised",
+    "ta": "",
+    "hi": ""
+  },
+  "PAIN": {
+    "en": "pain",
+    "ta": "",
+    "hi": ""
+  },
+  "MOTHER": {
+    "en": "mother",
+    "ta": "",
+    "hi": ""
+  },
+  "FATHER": {
+    "en": "father",
+    "ta": "",
+    "hi": ""
+  },
+  "SISTER": {
+    "en": "sister",
+    "ta": "",
+    "hi": ""
+  },
+  "BROTHER": {
+    "en": "brother",
+    "ta": "",
+    "hi": ""
+  },
+  "FAMILY": {
+    "en": "family",
+    "ta": "",
+    "hi": ""
+  },
+  "FRIEND": {
+    "en": "friend",
+    "ta": "",
+    "hi": ""
+  },
+  "TEACHER": {
+    "en": "teacher",
+    "ta": "",
+    "hi": ""
+  },
+  "DOCTOR": {
+    "en": "doctor",
+    "ta": "",
+    "hi": ""
+  },
+  "BABY": {
+    "en": "baby",
+    "ta": "",
+    "hi": ""
+  },
+  "GRANDMA": {
+    "en": "grandma",
+    "ta": "",
+    "hi": ""
+  },
+  "EAT": {
+    "en": "eat",
+    "ta": "",
+    "hi": ""
+  },
+  "DRINK": {
+    "en": "drink",
+    "ta": "",
+    "hi": ""
+  },
+  "SLEEP": {
+    "en": "sleep",
+    "ta": "",
+    "hi": ""
+  },
+  "WALK": {
+    "en": "walk",
+    "ta": "",
+    "hi": ""
+  },
+  "RUN": {
+    "en": "run",
+    "ta": "",
+    "hi": ""
+  },
+  "HELP": {
+    "en": "help",
+    "ta": "",
+    "hi": ""
+  },
+  "STOP": {
+    "en": "stop",
+    "ta": "",
+    "hi": ""
+  },
+  "GO": {
+    "en": "go",
+    "ta": "",
+    "hi": ""
+  },
+  "COME": {
+    "en": "come",
+    "ta": "",
+    "hi": ""
+  },
+  "SIT": {
+    "en": "sit",
+    "ta": "",
+    "hi": ""
+  },
+  "STAND": {
+    "en": "stand",
+    "ta": "",
+    "hi": ""
+  },
+  "LISTEN": {
+    "en": "listen",
+    "ta": "",
+    "hi": ""
+  },
+  "LOOK": {
+    "en": "look",
+    "ta": "",
+    "hi": ""
+  },
+  "WRITE": {
+    "en": "write",
+    "ta": "",
+    "hi": ""
+  },
+  "READ": {
+    "en": "read",
+    "ta": "",
+    "hi": ""
+  },
+  "WATER": {
+    "en": "water",
+    "ta": "",
+    "hi": ""
+  },
+  "FOOD": {
+    "en": "food",
+    "ta": "",
+    "hi": ""
+  },
+  "BOOK": {
+    "en": "book",
+    "ta": "",
+    "hi": ""
+  },
+  "PHONE": {
+    "en": "phone",
+    "ta": "",
+    "hi": ""
+  },
+  "HOUSE": {
+    "en": "house",
+    "ta": "",
+    "hi": ""
+  },
+  "SCHOOL": {
+    "en": "school",
+    "ta": "",
+    "hi": ""
+  },
+  "CAR": {
+    "en": "car",
+    "ta": "",
+    "hi": ""
+  },
+  "MONEY": {
+    "en": "money",
+    "ta": "",
+    "hi": ""
+  },
+  "MEDICINE": {
+    "en": "medicine",
+    "ta": "",
+    "hi": ""
+  },
+  "TOILET": {
+    "en": "toilet",
+    "ta": "",
+    "hi": ""
+  },
+  "YES": {
+    "en": "yes",
+    "ta": "",
+    "hi": ""
+  },
+  "NO": {
+    "en": "no",
+    "ta": "",
+    "hi": ""
+  },
+  "WHAT": {
+    "en": "what",
+    "ta": "",
+    "hi": ""
+  },
+  "WHERE": {
+    "en": "where",
+    "ta": "",
+    "hi": ""
+  },
+  "GOOD": {
+    "en": "good",
+    "ta": "",
+    "hi": ""
+  }
+}
